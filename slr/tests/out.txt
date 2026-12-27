@@ -1,0 +1,369 @@
+TAP version 13
+#       75 s swinging: 2274; 75 s donuts: 2024; targets 2500 / 5000
+#       heat 1: busted a parked car after 14 s
+#       heat 3: busted a parked car after 30 s
+#       heat 5: busted a parked car after 14 s
+#       scripted getaway escaped 2/4
+# Subtest: 12 cars with distinct handling
+ok 1 - 12 cars with distinct handling
+  ---
+  duration_ms: 1.157392
+  type: 'test'
+  ...
+# Subtest: all 7 race modes exist
+ok 2 - all 7 race modes exist
+  ---
+  duration_ms: 0.193221
+  type: 'test'
+  ...
+# Subtest: every event starts on its own spot, on a road
+ok 3 - every event starts on its own spot, on a road
+  ---
+  duration_ms: 7.44385
+  type: 'test'
+  ...
+# Subtest: accelerate, brake, reverse
+ok 4 - accelerate, brake, reverse
+  ---
+  duration_ms: 13.213303
+  type: 'test'
+  ...
+# Subtest: top speed respects the car
+ok 5 - top speed respects the car
+  ---
+  duration_ms: 30.913366
+  type: 'test'
+  ...
+# Subtest: D steers right, A steers left, reverse mirrors
+ok 6 - D steers right, A steers left, reverse mirrors
+  ---
+  duration_ms: 1.56093
+  type: 'test'
+  ...
+# Subtest: handbrake drifts and recovers
+ok 7 - handbrake drifts and recovers
+  ---
+  duration_ms: 2.320029
+  type: 'test'
+  ...
+# Subtest: normal cornering keeps grip at moderate speed
+ok 8 - normal cornering keeps grip at moderate speed
+  ---
+  duration_ms: 0.746028
+  type: 'test'
+  ...
+# Subtest: nitro boosts and drains
+ok 9 - nitro boosts and drains
+  ---
+  duration_ms: 8.646376
+  type: 'test'
+  ...
+# Subtest: damage and rain reduce performance
+ok 10 - damage and rain reduce performance
+  ---
+  duration_ms: 16.130948
+  type: 'test'
+  ...
+# Subtest: upgrade engine: each level is better than the last
+ok 11 - upgrade engine: each level is better than the last
+  ---
+  duration_ms: 5.54784
+  type: 'test'
+  ...
+# Subtest: upgrade turbo: each level is better than the last
+ok 12 - upgrade turbo: each level is better than the last
+  ---
+  duration_ms: 7.470608
+  type: 'test'
+  ...
+# Subtest: upgrade transmission: each level is better than the last
+ok 13 - upgrade transmission: each level is better than the last
+  ---
+  duration_ms: 7.546852
+  type: 'test'
+  ...
+# Subtest: upgrade suspension: each level is better than the last
+ok 14 - upgrade suspension: each level is better than the last
+  ---
+  duration_ms: 0.360343
+  type: 'test'
+  ...
+# Subtest: upgrade brakes: each level is better than the last
+ok 15 - upgrade brakes: each level is better than the last
+  ---
+  duration_ms: 0.834948
+  type: 'test'
+  ...
+# Subtest: upgrade tyres: each level is better than the last
+ok 16 - upgrade tyres: each level is better than the last
+  ---
+  duration_ms: 0.818203
+  type: 'test'
+  ...
+# Subtest: upgrade nitro: each level is better than the last
+ok 17 - upgrade nitro: each level is better than the last
+  ---
+  duration_ms: 0.977116
+  type: 'test'
+  ...
+# Subtest: road graph is connected and paths are valid
+ok 18 - road graph is connected and paths are valid
+  ---
+  duration_ms: 3.377704
+  type: 'test'
+  ...
+# Subtest: bridge, flyover and tunnel heights
+ok 19 - bridge, flyover and tunnel heights
+  ---
+  duration_ms: 0.214049
+  type: 'test'
+  ...
+# Subtest: drive the full length of the flyover and tunnel
+ok 20 - drive the full length of the flyover and tunnel
+  ---
+  duration_ms: 87.371509
+  type: 'test'
+  ...
+# Subtest: cars cannot pass through buildings, even at top speed with nitro
+ok 21 - cars cannot pass through buildings, even at top speed with nitro
+  ---
+  duration_ms: 20.920756
+  type: 'test'
+  ...
+# Subtest: event sp1 (sprint) runs start to finish, rivals too
+ok 22 - event sp1 (sprint) runs start to finish, rivals too
+  ---
+  duration_ms: 344.277687
+  type: 'test'
+  ...
+# Subtest: event ci1 (circuit) runs start to finish, rivals too
+ok 23 - event ci1 (circuit) runs start to finish, rivals too
+  ---
+  duration_ms: 359.012647
+  type: 'test'
+  ...
+# Subtest: event tt1 (timetrial) runs start to finish, rivals too
+ok 24 - event tt1 (timetrial) runs start to finish, rivals too
+  ---
+  duration_ms: 120.212462
+  type: 'test'
+  ...
+# Subtest: event st1 (speedtrap) runs start to finish, rivals too
+ok 25 - event st1 (speedtrap) runs start to finish, rivals too
+  ---
+  duration_ms: 70.319979
+  type: 'test'
+  ...
+# Subtest: event sp4 (sprint) runs start to finish, rivals too
+ok 26 - event sp4 (sprint) runs start to finish, rivals too
+  ---
+  duration_ms: 206.340403
+  type: 'test'
+  ...
+# Subtest: event sp2 (sprint) runs start to finish, rivals too
+ok 27 - event sp2 (sprint) runs start to finish, rivals too
+  ---
+  duration_ms: 190.538194
+  type: 'test'
+  ...
+# Subtest: event ci2 (circuit) runs start to finish, rivals too
+ok 28 - event ci2 (circuit) runs start to finish, rivals too
+  ---
+  duration_ms: 370.543057
+  type: 'test'
+  ...
+# Subtest: event ci3 (circuit) runs start to finish, rivals too
+ok 29 - event ci3 (circuit) runs start to finish, rivals too
+  ---
+  duration_ms: 445.503012
+  type: 'test'
+  ...
+# Subtest: event sp3 (sprint) runs start to finish, rivals too
+ok 30 - event sp3 (sprint) runs start to finish, rivals too
+  ---
+  duration_ms: 214.569272
+  type: 'test'
+  ...
+# Subtest: event st2 (speedtrap) runs start to finish, rivals too
+ok 31 - event st2 (speedtrap) runs start to finish, rivals too
+  ---
+  duration_ms: 62.312013
+  type: 'test'
+  ...
+# Subtest: event hw1 (highway) runs start to finish, rivals too
+ok 32 - event hw1 (highway) runs start to finish, rivals too
+  ---
+  duration_ms: 394.720128
+  type: 'test'
+  ...
+# Subtest: event hw2 (highway) runs start to finish, rivals too
+ok 33 - event hw2 (highway) runs start to finish, rivals too
+  ---
+  duration_ms: 694.719698
+  type: 'test'
+  ...
+# Subtest: starter car can win sp1
+ok 34 - starter car can win sp1
+  ---
+  duration_ms: 150.233901
+  type: 'test'
+  ...
+# Subtest: starter car can win ci1
+ok 35 - starter car can win ci1
+  ---
+  duration_ms: 324.530388
+  type: 'test'
+  ...
+# Subtest: starter car can win tt1
+ok 36 - starter car can win tt1
+  ---
+  duration_ms: 114.415815
+  type: 'test'
+  ...
+# Subtest: starter car can win st1
+ok 37 - starter car can win st1
+  ---
+  duration_ms: 50.596274
+  type: 'test'
+  ...
+# Subtest: quick race pays 25% and records no career win
+ok 38 - quick race pays 25% and records no career win
+  ---
+  duration_ms: 114.654475
+  type: 'test'
+  ...
+# Subtest: losing pays nothing but consolation rep
+ok 39 - losing pays nothing but consolation rep
+  ---
+  duration_ms: 1.281434
+  type: 'test'
+  ...
+# Subtest: reset during a race returns to the route at the right height
+ok 40 - reset during a race returns to the route at the right height
+  ---
+  duration_ms: 30.884512
+  type: 'test'
+  ...
+# Subtest: drift scoring rewards swinging drifts over donuts
+ok 41 - drift scoring rewards swinging drifts over donuts
+  ---
+  duration_ms: 31.191726
+  type: 'test'
+  ...
+# Subtest: free-roam drifting pays cash and recharges nitro
+ok 42 - free-roam drifting pays cash and recharges nitro
+  ---
+  duration_ms: 1.947722
+  type: 'test'
+  ...
+# Subtest: near miss recharges nitro
+ok 43 - near miss recharges nitro
+  ---
+  duration_ms: 1.787848
+  type: 'test'
+  ...
+# Subtest: hitting traffic causes damage
+ok 44 - hitting traffic causes damage
+  ---
+  duration_ms: 1.406695
+  type: 'test'
+  ...
+# Subtest: traffic drives the city without leaving the roads
+ok 45 - traffic drives the city without leaving the roads
+  ---
+  duration_ms: 227.195648
+  type: 'test'
+  ...
+# Subtest: speeding past a patrol starts a pursuit
+ok 46 - speeding past a patrol starts a pursuit
+  ---
+  duration_ms: 2.33896
+  type: 'test'
+  ...
+# Subtest: heat levels field more police; each level is capped by reputation
+ok 47 - heat levels field more police; each level is capped by reputation
+  ---
+  duration_ms: 3.817034
+  type: 'test'
+  ...
+# Subtest: police chase and reach a parked player, then bust
+ok 48 - police chase and reach a parked player, then bust
+  ---
+  duration_ms: 132.571128
+  type: 'test'
+  ...
+# Subtest: police navigate to a player in the tunnel and on the flyover
+ok 49 - police navigate to a player in the tunnel and on the flyover
+  ---
+  duration_ms: 152.683301
+  type: 'test'
+  ...
+# Subtest: losing line of sight escapes and pays; hideouts are faster
+ok 50 - losing line of sight escapes and pays; hideouts are faster
+  ---
+  duration_ms: 10.226462
+  type: 'test'
+  ...
+# Subtest: escape events resolve both ways
+ok 51 - escape events resolve both ways
+  ---
+  duration_ms: 143.668208
+  type: 'test'
+  ...
+# Subtest: high heat throws roadblocks that leave a gap
+ok 52 - high heat throws roadblocks that leave a gap
+  ---
+  duration_ms: 32.238009
+  type: 'test'
+  ...
+# Subtest: a moving getaway can actually escape heat 1
+ok 53 - a moving getaway can actually escape heat 1
+  ---
+  duration_ms: 292.295655
+  type: 'test'
+  ...
+# Subtest: dealership: money, reputation, ownership
+ok 54 - dealership: money, reputation, ownership
+  ---
+  duration_ms: 0.407378
+  type: 'test'
+  ...
+# Subtest: upgrades charge once, stop at max, and reach the car
+ok 55 - upgrades charge once, stop at max, and reach the car
+  ---
+  duration_ms: 0.73018
+  type: 'test'
+  ...
+# Subtest: customisation: pay once, refit free, never below zero
+ok 56 - customisation: pay once, refit free, never below zero
+  ---
+  duration_ms: 0.287915
+  type: 'test'
+  ...
+# Subtest: repair pads and garage repair
+ok 57 - repair pads and garage repair
+  ---
+  duration_ms: 1.218816
+  type: 'test'
+  ...
+# Subtest: corrupt or hostile save files are cleaned
+ok 58 - corrupt or hostile save files are cleaned
+  ---
+  duration_ms: 2.847582
+  type: 'test'
+  ...
+# Subtest: random input stress: no NaN, never leaves the world (10 x 3 simulated minutes)
+ok 59 - random input stress: no NaN, never leaves the world (10 x 3 simulated minutes)
+  ---
+  duration_ms: 3687.009874
+  type: 'test'
+  ...
+1..59
+# tests 59
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9306.930317

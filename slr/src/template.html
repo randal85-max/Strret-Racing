@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>STREET RACING LEGENDS - Developed by CA Randal Rodrigues</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#05060c;color:#e8ecff;font-family:'Segoe UI',system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#loading{position:fixed;inset:0;z-index:50;background:#05060c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+body[data-state=play] #hud,body[data-state=pause] #hud{display:block}
+.glass{background:rgba(8,11,26,.72);border:1px solid rgba(0,229,255,.35);box-shadow:0 0 18px rgba(0,229,255,.15);border-radius:10px}
+#racebox{position:absolute;left:16px;top:16px;padding:10px 18px;min-width:210px;display:none}
+#pos{font:italic 800 26px 'Segoe UI';color:#ffe600}#timer{font:800 30px ui-monospace,Consolas,monospace}#lap,#goal{font-size:13px;color:#9fb0e8;letter-spacing:1px}
+#tr{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#minimap{border-radius:50%;border:2px solid #00e5ff;box-shadow:0 0 18px rgba(0,229,255,.45);width:184px;height:184px}
+#heat i{font-style:normal;font-size:24px;color:#2b3150;margin-left:2px}#heat i.on{color:#ff2b4a;text-shadow:0 0 10px #ff2b4a}
+#money{padding:6px 14px;text-align:right}#cash{font:800 22px 'Segoe UI';color:#39ff14}#rep{font-size:12px;color:#9fb0e8}
+#speedo{position:absolute;right:14px;bottom:30px;width:260px;height:260px}
+#dmg{position:absolute;left:16px;bottom:34px;width:220px;padding:8px 12px;font-size:12px;letter-spacing:1px}
+#dmgbar{height:8px;background:#1d2440;border-radius:4px;overflow:hidden;margin-top:5px}#dmgfill{height:100%;width:0;background:linear-gradient(90deg,#ffe600,#ff2b4a)}
+#pursuit{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:8px 22px;text-align:center;display:none;border-color:#ff2b4a;animation:siren .6s infinite alternate}
+#pstate{font:italic 800 18px 'Segoe UI';letter-spacing:3px}#ptrack{width:220px;height:8px;background:#1d2440;margin-top:6px}#pbar{height:100%;width:0}
+@keyframes siren{from{box-shadow:0 0 26px #ff2b4a}to{box-shadow:0 0 26px #2b6bff}}
+#drift{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font:italic 800 32px 'Segoe UI';color:#ff2bd6;text-shadow:0 0 14px #ff2bd6;opacity:0;transition:opacity .2s;white-space:nowrap}
+#count{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:italic 900 120px 'Segoe UI';color:#fff;text-shadow:0 0 30px #00e5ff}
+#count.pop{animation:pop .8s ease-out}@keyframes pop{from{transform:translate(-50%,-50%) scale(1.8);opacity:.2}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+#notes{position:fixed;left:50%;top:92px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:20}
+.note{padding:6px 18px;border-radius:6px;background:rgba(8,11,26,.85);border-left:4px solid #00e5ff;font-weight:700;letter-spacing:1px;animation:in .25s;white-space:nowrap}
+.note.bad{border-color:#ff2b4a;color:#ffb3be}.note.good{border-color:#39ff14;color:#c9ffbf}.note.nitro{border-color:#3b7bff;color:#a9c6ff}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#prompt{position:fixed;left:50%;bottom:14%;transform:translateX(-50%);padding:10px 22px;display:none;font-weight:700;cursor:pointer;z-index:15;white-space:nowrap}
+body:not([data-state=play]) #prompt{display:none!important}
+#wm{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);font-size:11px;color:rgba(232,236,255,.75);letter-spacing:1px;pointer-events:none;text-shadow:0 0 6px #000;white-space:nowrap}
+body:not([data-state=play]) #wm{display:none}
+#screen>*{animation:in .3s}
+button{font:700 14px 'Segoe UI',system-ui,sans-serif;letter-spacing:1px;color:#e8ecff;background:rgba(20,26,52,.88);border:1px solid rgba(0,229,255,.35);border-radius:6px;padding:9px 14px;cursor:pointer;transition:transform .12s,background .12s,box-shadow .12s}
+button:hover:not(:disabled){background:linear-gradient(90deg,#0a7cff,#b41bd6);transform:translateX(3px);box-shadow:0 0 16px rgba(0,229,255,.45)}
+button:disabled{opacity:.45;cursor:default}button.sel{border-color:#ffe600;box-shadow:0 0 10px rgba(255,230,0,.4)}
+button.big{font-size:18px;padding:13px 26px;background:linear-gradient(90deg,#0a7cff,#b41bd6)}button.ghost{background:transparent}
+.main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe center;padding:2vh 6vw;background:linear-gradient(90deg,rgba(3,4,12,.93) 0%,rgba(3,4,12,.55) 45%,rgba(3,4,12,0) 75%);overflow:auto}
+.main nav{display:flex;flex-direction:column;gap:7px;width:300px;margin-top:2vh}.main nav button{text-align:left;font-size:16px;padding:min(1.3vh,11px) 18px}
+h1{font:italic 900 min(6.2vw,9vh,76px)/.95 'Segoe UI',sans-serif;text-shadow:0 0 30px rgba(0,229,255,.55)}
+h1 span{display:block;font-size:.55em;letter-spacing:6px;color:#00e5ff}
+.credit{color:#ffe600;font-weight:700;letter-spacing:2px;margin-top:10px}.wallet{margin-top:2vh;color:#9fb0e8}
+footer{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#ffe600;letter-spacing:2px;pointer-events:none;text-shadow:0 0 6px #000}
+header{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:18px;padding:0 20px;background:linear-gradient(rgba(3,4,12,.95),rgba(3,4,12,.6));z-index:2}
+header h2{font:italic 900 24px 'Segoe UI';color:#00e5ff;white-space:nowrap}header span{color:#9fb0e8;font-size:13px;flex:1}header b{color:#39ff14;white-space:nowrap}
+body[data-state=career] #screen,body[data-state=quick] #screen,body[data-state=free] #screen,body[data-state=settings] #screen{position:fixed;inset:0;background:rgba(3,4,12,.78);overflow:auto;padding:74px 20px 34px}
+.hint{margin-bottom:14px;color:#9fb0e8}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{padding:14px;border-radius:10px;background:linear-gradient(160deg,rgba(24,32,66,.95),rgba(12,14,30,.95));border:1px solid rgba(0,229,255,.28);display:flex;flex-direction:column;gap:5px}
+.card small{color:#00e5ff}.card p{font-size:13px;color:#b8c2ea}.card.locked{opacity:.55}.card em{color:#ffb3be;font-style:normal}.card .rec{color:#ffb86b;font-size:12px;min-height:16px}.card button{margin-top:auto}
+.panel{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}.row small{color:#8d9ac9;font-size:11px}.row span button{margin-left:4px;padding:6px 9px;font-size:12px}
+.row em{color:#39ff14;font-style:normal;font-weight:800}.row>button{white-space:nowrap}
+input[type=range]{width:240px;accent-color:#00e5ff}.keys{line-height:2;color:#b8c2ea}.keys b{color:#ffe600}
+aside{position:fixed;top:74px;bottom:30px;width:270px;overflow:auto;padding:14px;background:rgba(8,11,26,.86);border:1px solid rgba(0,229,255,.3);border-radius:12px;display:flex;flex-direction:column;gap:6px}
+aside>*{flex-shrink:0}aside.left{left:14px}aside.right{right:14px;width:330px}aside button{text-align:left}aside small{color:#8d9ac9;font-weight:400}aside h3{color:#00e5ff;margin-top:4px}aside hr{border-color:#2a3160;margin:6px 0}
+.stats label{font-size:12px;color:#b8c2ea;display:block;margin-top:5px}.bar{display:block;height:7px;background:#1d2440;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#00e5ff,#ff2bd6)}
+.price{font:800 26px 'Segoe UI';color:#39ff14}.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-2px;border:1px solid #fff5}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)!important;width:min(440px,94vw);max-height:96vh;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:9px;text-align:center;background:rgba(6,9,22,.95);border:1px solid #00e5ff;border-radius:14px;box-shadow:0 0 40px rgba(0,229,255,.3)}
+.modal h2{font:italic 900 36px 'Segoe UI'}.win{color:#39ff14}.lose{color:#ff2b4a}table{width:100%;text-align:left}td{padding:4px 8px}td+td{text-align:right;font-weight:700}
+#touch{position:fixed;inset:0;display:none;pointer-events:none;z-index:10}
+#touch button{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;font-size:20px;touch-action:none;opacity:.78;transform:none!important}
+#touch button.down{background:#0a7cff}
+#touch .sm{width:44px;height:44px;font-size:15px;top:12px}
+@media (max-width:900px),(max-height:560px){
+ #speedo{width:150px;height:150px;right:6px;bottom:auto;top:150px}#minimap{width:104px;height:104px}#cash{font-size:16px}#money{padding:3px 8px}#heat i{font-size:16px}
+ #racebox{min-width:0;padding:6px 10px}#pos{font-size:18px}#timer{font-size:20px}#dmg{left:auto;right:auto;bottom:auto;top:128px;left:10px;width:150px}#pursuit{top:auto;bottom:38%}#ptrack{width:150px}
+ aside{width:210px;top:64px;bottom:22px;padding:8px}aside.right{width:230px}header span{display:none}header{height:56px;gap:8px;padding:0 10px}header h2{font-size:17px}header b{font-size:12px;margin-left:auto}
+ #count{font-size:80px}.note{font-size:12px}
+}
+@media (max-width:560px){aside{left:8px;right:8px;width:auto!important;height:auto}aside.left{top:60px;bottom:auto;height:30vh}aside.right{top:auto;bottom:22px;height:36vh}
+ #speedo{top:200px}#touch .sm{bottom:220px!important}}
+/* short landscape screens: speedometer moves to the top so thumbs do not cover it */
+@media (max-height:560px) and (min-width:561px){#speedo{left:50%;right:auto;top:2px;transform:translateX(-50%);width:124px;height:124px}#pursuit{bottom:30%}#notes{top:130px}
+ .main{flex-wrap:wrap;flex-direction:column;justify-content:safe center}.main nav{display:grid;grid-template-columns:1fr 1fr;width:440px}.main h1{font-size:12vh}.main h1 span{display:inline;margin-right:14px}.main .credit{margin-top:4px}}
+</style></head><body data-state="loading">
+<canvas id="c"></canvas>
+<div id="hud">
+ <div id="racebox" class="glass"><div id="pos"></div><div id="lap"></div><div id="timer"></div><div id="goal"></div></div>
+ <div id="tr"><canvas id="minimap" width="200" height="200"></canvas><div id="heat"></div><div id="money" class="glass"><div id="cash"></div><div id="rep"></div></div></div>
+ <canvas id="speedo" width="260" height="260"></canvas>
+ <div id="dmg" class="glass"><span id="dmgtxt"></span><div id="dmgbar"><div id="dmgfill"></div></div></div>
+ <div id="pursuit" class="glass"><div id="pstate"></div><div id="ptrack"><div id="pbar"></div></div></div>
+ <div id="drift"></div><div id="count"></div>
+</div>
+<div id="screen"></div>
+<div id="notes"></div>
+<div id="prompt" class="glass"></div>
+<div id="touch">
+ <button data-k="KeyA" style="left:18px;bottom:40px" aria-label="Steer left">◀</button><button data-k="KeyD" style="left:108px;bottom:40px" aria-label="Steer right">▶</button>
+ <button data-k="KeyW" style="right:18px;bottom:96px" aria-label="Accelerate">GAS</button><button data-k="KeyS" style="right:108px;bottom:40px" aria-label="Brake">BRK</button>
+ <button data-k="ShiftLeft" style="right:108px;bottom:130px" aria-label="Nitro">N₂O</button><button data-k="Space" style="right:18px;bottom:14px" aria-label="Handbrake">HB</button>
+ <button id="tpause" class="sm" style="left:calc(50% - 72px);top:auto;bottom:30px">❚❚</button><button id="tcam" class="sm" style="left:calc(50% - 22px);top:auto;bottom:30px">📷</button><button id="treset" class="sm" style="left:calc(50% + 28px);top:auto;bottom:30px">↺</button>
+</div>
+<div id="wm">STREET RACING LEGENDS · Developed by CA Randal Rodrigues</div>
+<div id="loading"><h1><span>STREET RACING</span>LEGENDS</h1><p class="credit">Developed by CA Randal Rodrigues</p><p>Building the city…</p></div>
+<script>/*GAME*/</script>
+</body></html>
